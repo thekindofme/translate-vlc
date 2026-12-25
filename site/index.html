@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translate VLC: English subtitles for films that have none</title>
+<meta name="description" content="A free add-on for VLC on Linux. It listens to the film, writes the subtitles, and translates them into English, all on your own computer.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Subtitles for the films that came without them">
+<meta property="og:description" content="A free add-on for VLC on Linux. Hindi, Tamil, Japanese, Chinese and Korean speech into English subtitles, on your own computer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://thekindofme.github.io/translate-vlc/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/latin-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="stage" id="stage">
+  <div class="top">
+    <span class="name">Translate VLC</span>
+    <a href="https://github.com/thekindofme/translate-vlc">Source on GitHub</a>
+  </div>
+
+  <div class="picture">
+    <div class="tongues" id="tongues" role="group" aria-label="Play a clip in">
+      <button data-clip="hi" lang="hi" aria-label="Hindi">हिन्दी</button>
+      <button data-clip="ta" lang="ta" aria-label="Tamil">தமிழ்</button>
+      <button data-clip="ja" lang="ja" aria-label="Japanese">日本語</button>
+      <button data-clip="zh" lang="zh-Hans" aria-label="Chinese">中文</button>
+      <button data-clip="ko" lang="ko" aria-label="Korean">한국어</button>
+    </div>
+    <p class="spoken" id="spoken" aria-hidden="true"></p>
+  </div>
+
+  <div class="caption">
+    <h1 id="title">Subtitles for the films<br>that came without them.</h1>
+    <p id="english" aria-live="off"></p>
+  </div>
+
+  <div class="transport">
+    <button id="play" aria-label="Play the Hindi clip"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M4 2l14 8-14 8z"/><path class="i-pause" d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button>
+    <canvas id="wave" height="44" role="slider" tabindex="0" aria-label="Position in the clip" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+    <span id="hint">Pick a language to hear it, with the subtitles the add-on wrote.</span>
+  </div>
+</header>
+
+<main>
+  <section class="what">
+    <p class="lead">Open a film in VLC and choose <b>Subtitle&nbsp;› Sub&nbsp;Track&nbsp;› AI&nbsp;English</b>. The add-on listens to the film, writes down what is said, and translates it while you watch.</p>
+    <div class="side">
+      <p>It’s free, and it runs on your own computer. No account, and no part of your film is uploaded.</p>
+      <p>If a film has no subtitles, work starts when you open it, so they’re ready by the time you go looking. The results are kept for next time.</p>
+      <p><a class="go" href="#install">Install it on Linux</a></p>
+    </div>
+  </section>
+
+  <section class="sync" aria-labelledby="sync-h">
+    <h2 id="sync-h">It also fixes the subtitles you already have.</h2>
+    <p>Downloaded subtitles are often late, or drift, or go wrong after a missing scene. The add-on compares them with the voices in the film, makes a corrected copy, and has VLC switch to it. Your own file stays as it was.</p>
+    <div class="bench">
+      <div class="faults" role="group" aria-label="Kind of damage">
+        <button data-fault="late" aria-pressed="true">Three seconds late</button>
+        <button data-fault="drift" aria-pressed="false">Wrong speed</button>
+        <button data-fault="cut" aria-pressed="false">Missing scene</button>
+      </div>
+      <div class="tracks">
+        <span class="lab">Voices in the film</span><div class="lane" id="voices"></div>
+        <span class="lab">Subtitles</span><div class="lane" id="subs"></div>
+      </div>
+      <div class="fix"><button id="repair">Repair</button><span id="verdict" role="status"></span></div>
+    </div>
+    <p class="proof">In one test, the two halves of a 53-minute TV episode were shifted by different amounts. All 891 lines came back to within half a second of the original, most of them to within a twentieth.</p>
+  </section>
+
+  <section class="wrong" aria-labelledby="wrong-h">
+    <h2 id="wrong-h">It makes mistakes.</h2>
+    <p>These are from the clips at the top of this page, which nobody has edited.</p>
+    <table>
+      <thead><tr><th scope="col">What the add-on wrote</th><th scope="col">What was said</th></tr></thead>
+      <tbody>
+        <tr><td><q>the hospital at <mark>Aden Bruke</mark> in Cambridge</q></td><td>Addenbrooke’s Hospital. Names are often spelled by ear.</td></tr>
+        <tr><td><q>Operation <mark>Dragon</mark></q></td><td>Operation Dragoon.</td></tr>
+        <tr><td><q>After Gibson <mark>became very full</mark>, he was taken to the hospital</q></td><td>After Gibson’s crash. One misheard Tamil word, and the sentence is lost.</td></tr>
+      </tbody>
+    </table>
+    <p>The clips are people reading aloud in quiet rooms. Films are harder: expect more errors in songs, in shouting, and when people talk over each other. Hindi, Tamil, Japanese, Chinese, Korean and English have been tested so far, and Tamil came out weakest. The speech models know many more languages, among them Telugu, Bengali and Malayalam, but those are untested here.</p>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">Install</h2>
+    <div class="cols">
+      <div>
+        <pre id="cmd"><code>git clone https://github.com/thekindofme/translate-vlc
+cd translate-vlc
+./install.sh</code></pre>
+        <button id="copy">Copy the commands</button>
+        <p>The first run downloads 11 GB of models, so give it time. It installs for your user only and never asks for root. To remove everything, run <code>./uninstall.sh</code>.</p>
+      </div>
+      <dl>
+        <dt>Computer</dt><dd>64-bit Linux on Intel or AMD. Built and tested on Ubuntu.</dd>
+        <dt>VLC</dt><dd>Version 3. Tested with the snap; the apt version is supported but untested.</dd>
+        <dt>Graphics card</dt><dd>6 GB of memory or more is best. It also runs without one, slowly.</dd>
+        <dt>Disk</dt><dd>12 GB.</dd>
+        <dt>Speed</dt><dd>On an RTX 4090 in a busy computer, the first English line appeared 6 to 12 seconds after opening the film.</dd>
+        <dt>Not covered</dt><dd>Internet streams, and repairs to picture subtitles from Blu-ray and DVD.</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://www.yasithfernando.com">Yasith Fernando</a>. The code is open source under the <a href="https://github.com/thekindofme/translate-vlc/blob/main/LICENSE">LGPL 2.1</a>.</p>
+  <p>Speech is recognised by SraVaani, Cohere Transcribe and Whisper, and translated by Hy-MT3. <a href="https://github.com/thekindofme/translate-vlc/blob/main/THIRD_PARTY_NOTICES.md">Credits and licences</a>.</p>
+  <p>Recordings from <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> by Google, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, trimmed and made louder. Set in Noto Sans.</p>
+  <p>Not made or endorsed by VideoLAN. VLC is a trademark of VideoLAN.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/build/
+/models/
+/dl/
+/third_party/*
+!/third_party/include/
+!/third_party/vlc/
+!/third_party/transcribe/
+/tests/fleurs/
+/tests/media/
+__pycache__/

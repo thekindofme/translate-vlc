@@ -1,0 +1,13 @@
+name: Build and test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libvulkan1
+      - run: ./install.sh --build-only
+      - run: make test
+      - run: shellcheck --severity=error *.sh tests/tools/*.sh

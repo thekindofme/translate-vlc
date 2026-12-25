@@ -1,0 +1,9 @@
+# sha256  repository  file   (all from https://huggingface.co)
+0d871a800c420fdd5d1b17a3aea4296d1c39608f0ff4a9295eb76457eb1c88e6 handy-computer/silero-vad-v6.2-gguf silero-vad-v6.2-F32.gguf
+063e6cb0af3d53085fc7d68356dfde5ecee2ffa7bc79855f7e4ff930081bfe3a handy-computer/lang-id-voxlingua107-ecapa-gguf lang-id-voxlingua107-ecapa-Q8_0.gguf
+481eef11594ddc04934834f7609eff35fb297e1575700bb5fb559d4b29bb2fd7 V3SPER/sravaani-1.5-gguf sravaani-1.5-Q8_0.gguf
+2afb16bce03e75f2c25aefc3dbc0eaba8734a98a6ddb3bba50147d6b6fcbcd89 handy-computer/cohere-transcribe-2.0-nano-gguf cohere-transcribe-2.0-nano-Q8_0.gguf
+5541edf296d1c2eac72aa299d653ad750dc1161c8986e1a3df560c3f1507d9ca handy-computer/cohere-transcribe-2.0-gguf cohere-transcribe-2.0-Q8_0.gguf
+257aa7ec9121c22c167d5e2c49e3e76b4ba0e6e27ebc13074eba0a80f8190220 handy-computer/whisper-large-v3-turbo-gguf whisper-large-v3-turbo-Q8_0.gguf
+03e246991a57d31fe01ac203331e032eabd327ffd0098e570411b811f6119af8 tencent/Hy-MT3-1.8B-GGUF Hy-MT3-1.8B-Q8_0.gguf
+e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9 tencent/Hy-MT3-7B-GGUF Hy-MT3-7B-Q4_K_M.gguf
